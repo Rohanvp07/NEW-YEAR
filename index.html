@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vanshika 🖤</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 15% 20%, #4c174c 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 75%, #29164c 0%, transparent 40%),
+        #090911;
+    overflow-x: hidden;
+}
+
+:root {
+    --pink: #ff82b2;
+    --purple: #b78aff;
+    --muted: #c1b5cd;
+    --glass: rgba(255,255,255,0.055);
+    --border: rgba(255,255,255,0.13);
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .22;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #ff4d94;
+    top: -120px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #8d55ff;
+    bottom: -100px;
+    right: -100px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 20;
+    animation: floatUp linear forwards;
+}
+
+.glass {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    border-radius: 24px;
+}
+
+/* LOCK SCREEN */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top, #422044, transparent 55%),
+        #090911;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    padding: 45px 30px;
+}
+
+.lock-heart {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: heartbeat 2s infinite;
+}
+
+.lock-box h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #ffb1d0;
+    margin-bottom: 12px;
+}
+
+.lock-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.lock-box input {
+    margin-top: 25px;
+    width: 100%;
+    padding: 17px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,130,178,.4);
+    border-radius: 13px;
+    outline: none;
+    text-align: center;
+    font-size: 20px;
+    color: white;
+    letter-spacing: 5px;
+}
+
+.lock-box input::placeholder {
+    color: #88788f;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.main-btn {
+    padding: 14px 30px;
+    margin-top: 22px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    color: white;
+    font-size: 14px;
+    background: linear-gradient(120deg,#d34f91,#8d5be5);
+    box-shadow: 0 5px 25px #d34f9140;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #d34f9170;
+}
+
+#error {
+    color: #ff91b8;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* WEBSITE */
+
+#main {
+    display: none;
+    width: 100%;
+}
+
+.container {
+    width: min(850px, 92%);
+    margin: auto;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-heart {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: heartbeat 2s infinite;
+    filter: drop-shadow(0 0 20px #ff6aab80);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 500;
+    line-height: 1.2;
+    background: linear-gradient(120deg,#fff,#ff9bc5,#c9a5ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ff9fc5;
+    font-weight: 400;
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+.hero p {
+    max-width: 500px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.scroll {
+    margin-top: 60px;
+    color: #a89ab5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: pulse 2s infinite;
+}
+
+/* SECTIONS */
+
+.section {
+    margin: 35px auto;
+    padding: 45px 35px;
+    text-align: center;
+}
+
+.section-tag {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #ffb1d0;
+    margin-bottom: 25px;
+}
+
+.section p {
+    color: #d1c6d9;
+    font-size: 14px;
+    line-height: 2.2;
+    font-weight: 300;
+}
+
+.divider {
+    width: 55px;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(90deg,transparent,var(--pink),transparent);
+}
+
+/* YEAR AHEAD */
+
+.year-card {
+    background: linear-gradient(135deg,
+        rgba(255,130,178,.09),
+        rgba(183,138,255,.08));
+}
+
+.year-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    background: linear-gradient(120deg,#ff9fc5,#c5a1ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin: 15px 0;
+}
+
+.wishes {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.wish {
+    padding: 20px 12px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 17px;
+}
+
+.wish span {
+    font-size: 27px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.wish h3 {
+    color: #ffb1d0;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.wish p {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* ENCOURAGEMENT */
+
+.encouragement {
+    background: linear-gradient(130deg,
+        rgba(255,130,178,.10),
+        rgba(183,138,255,.10));
+}
+
+.encouragement h2 { font-size: 35px; }
+
+.encouragement .highlight {
+    font-family: 'Playfair Display', serif;
+    color: #ff9fc5;
+    font-size: 26px;
+    margin: 20px 0;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.05);
+    animation: appear .8s ease;
+}
+
+.letter p { color: #f0dce9; }
+
+/* PROMISES */
+
+.promise-list {
+    text-align: left;
+    margin: 25px auto;
+    max-width: 470px;
+}
+
+.promise {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    color: #e0d4e8;
+    font-size: 13px;
+}
+
+.promise span { font-size: 22px; }
+
+/* SURPRISE */
+
+.surprise {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.surprise h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 28px;
+    color: #ff9fc5;
+    margin: 15px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 70px 20px;
+    color: #998ba6;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer .big-heart {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+/* ANIMATIONS */
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+@media(max-width:550px) {
+    .section { padding: 35px 20px; }
+    .wishes { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .section h2 { font-size: 27px; }
+    .hero { min-height: 85vh; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lockScreen">
+    <div class="lock-box glass">
+
+        <div class="lock-heart">🖤</div>
+
+        <div class="eyebrow">A little surprise awaits</div>
+
+        <h1>Hey, Vanshika</h1>
+
+        <p>
+            Some things are meant only for special people.
+            <br>
+            This little world is just for you.
+            <br><br>
+            Enter our special combination to unlock it. 💗
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            maxlength="8"
+            inputmode="numeric"
+            placeholder="Our special password"
+        >
+
+        <button class="main-btn" onclick="unlock()">
+            Unlock My Little World ♡
+        </button>
+
+        <div id="error"></div>
+
+        <p style="margin-top:25px;font-size:11px;color:#ff9fc5;">
+            Hint: Your day, then my day. 🌸
+        </p>
+
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+    <section class="hero">
+
+        <div class="eyebrow">A new chapter begins · 2027</div>
+
+        <div class="hero-heart">💗</div>
+
+        <h1>Happy New Year</h1>
+
+        <h2>Vanshika ♡</h2>
+
+        <p>
+            Another year, another 365 opportunities
+            to smile, grow, dream and create beautiful memories.
+
+            And I hope this year is especially kind to you.
+        </p>
+
+        <div class="scroll">SCROLL DOWN · THERE'S MORE FOR YOU</div>
+
+    </section>
+
+    <div class="container">
+
+        <!-- MESSAGE -->
+
+        <section class="section glass">
+
+            <div class="section-tag">01 · A little reminder</div>
+
+            <h2>You're Special. Always. 🌙</h2>
+
+            <div class="divider"></div>
+
+            <p>
+                Hey Vanshika,
+
+                <br><br>
+
+                I wanted to make something a little different
+                for you this New Year.
+
+                Something you could open, read and hopefully
+                smile at.
+
+                <br><br>
+
+                Life gets busy. Days aren't always perfect.
+                Sometimes things don't go according to plan.
+
+                But I hope you never forget how wonderful
+                you are and how much you deserve happiness.
+
+                <br><br>
+
+                This little website is just a reminder
+                that someone is wishing the very best for you.
+                ❤️
+            </p>
+
+        </section>
+
+        <!-- ENCOURAGEMENT -->
+
+        <section class="section glass encouragement">
+
+            <div class="section-tag">02 · Please remember this</div>
+
+            <h2>Hey, listen to me...</h2>
+
+            <div class="highlight">
+                You're doing good, Vanshika. 🥹
+            </div>
+
+            <p>
+                I know you might sometimes feel like
+                you're not doing enough or that you
+                should be further ahead in life.
+
+                <br><br>
+
+                But please don't be so hard on yourself.
+
+                Look at how far you've come.
+                Look at everything you've handled,
+                every challenge you've faced
+                and every little step you've taken.
+
+                <br><br>
+
+                You don't need to have everything figured out.
+
+                It's okay to take your time.
+                It's okay to rest.
+                It's okay to make mistakes.
+
+                <br><br>
+
+                I'm proud of you.
+
+                <br><br>
+
+                Keep going, keep believing in yourself
+                and never forget that you're capable
+                of beautiful things.
+
+                <br><br>
+
+                <b style="color:#ff9fc5;">
+                    You're doing better than you think. ❤️
+                </b>
+            </p>
+
+        </section>
+
+        <!-- BIRTHDAYS -->
+
+        <section class="section glass">
+
+            <div class="section-tag">03 · Our little dates</div>
+
+            <h2>Two Special Days 🎂</h2>
+
+            <div class="wishes">
+
+                <div class="wish">
+                    <span>🌸</span>
+                    <h3>Your Day</h3>
+                    <p>29 March</p>
+                </div>
+
+                <div class="wish">
+                    <span>🌻</span>
+                    <h3>My Day</h3>
+                    <p>26 July</p>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <p>
+                Two birthdays, two different dates,
+                and hopefully countless memories
+                in between. 💗
+            </p>
+
+        </section>
+
+        <!-- YEAR AHEAD -->
+
+        <section class="section glass year-card">
+
+            <div class="section-tag">04 · A fresh beginning</div>
+
+            <h2>For The Year Ahead</h2>
+
+            <div class="year-number">2027</div>
+
+            <p>My wishes for you this year...</p>
+
+            <div class="wishes">
+
+                <div class="wish">
+                    <span>✨</span>
+                    <h3>New Beginnings</h3>
+                    <p>May new opportunities find you.</p>
+                </div>
+
+                <div class="wish">
+                    <span>🌷</span>
+                    <h3>Self Growth</h3>
+                    <p>May you become everything you dream of.</p>
+                </div>
+
+                <div class="wish">
+                    <span>🦋</span>
+                    <h3>Peace</h3>
+                    <p>May your heart feel lighter and happier.</p>
+                </div>
+
+                <div class="wish">
+                    <span>💫</span>
+                    <h3>Memories</h3>
+                    <p>May we make beautiful memories together.</p>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <p>
+                I hope 2027 surprises you in the most
+                beautiful ways.
+
+                <br><br>
+
+                More laughter. More adventures.
+                More achievements. More reasons to smile.
+
+                <br><br>
+
+                And when things get difficult,
+                I hope you remember that difficult days
+                don't define your entire story.
+            </p>
+
+        </section>
+
+        <!-- PROMISES -->
+
+        <section class="section glass">
+
+            <div class="section-tag">05 · A few little promises</div>
+
+            <h2>Let's Make This Year Beautiful 🥂</h2>
+
+            <div class="promise-list">
+
+                <div class="promise">
+                    <span>♡</span>
+                    More reasons to laugh.
+                </div>
+
+                <div class="promise">
+                    <span>♡</span>
+                    More unforgettable memories.
+                </div>
+
+                <div class="promise">
+                    <span>♡</span>
+                    More little celebrations.
+                </div>
+
+                <div class="promise">
+                    <span>♡</span>
+                    More support for each other's dreams.
+                </div>
+
+                <div class="promise">
+                    <span>♡</span>
+                    Never stop believing in ourselves.
+                </div>
+
+            </div>
+
+            <p>
+                Here's to making the ordinary days special too.
+            </p>
+
+        </section>
+
+        <!-- LOVE LETTER -->
+
+        <section class="section glass">
+
+            <div class="section-tag">06 · Just for you</div>
+
+            <h2>A Note From My Heart 💌</h2>
+
+            <p>
+                There are some things that are easier
+                to write than to say.
+            </p>
+
+            <button class="main-btn" onclick="openLetter()">
+                Open Your Letter 💗
+            </button>
+
+            <div class="letter" id="letter">
+
+                <h2>Dear Vanshika,</h2>
+
+                <p>
+                    I don't know what all this new year
+                    has planned for us, but I genuinely
+                    hope it brings you happiness.
+
+                    <br><br>
+
+                    I hope you achieve the things
+                    you've been working towards.
+
+                    I hope you find reasons to smile
+                    even on the most ordinary days.
+
+                    And I hope you never doubt your worth.
+
+                    <br><br>
+
+                    Thank you for being a part of my story.
+
+                    <br><br>
+
+                    No matter how busy life gets,
+                    don't forget to take care of yourself.
+
+                    <br><br>
+
+                    You deserve all the beautiful things
+                    life has to offer.
+
+                    <br><br>
+
+                    Happy New Year, Vanshika.
+
+                    <br><br>
+
+                    With lots of love,
+
+                    <br>
+
+                    <b style="color:#ff9fc5;">
+                        Someone who wishes the best for you. ❤️
+                    </b>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL SURPRISE -->
+
+        <section class="section glass">
+
+            <div class="section-tag">07 · One last thing</div>
+
+            <h2>Before You Go... 🎁</h2>
+
+            <p>
+                There's one last little message
+                waiting for you.
+            </p>
+
+            <button class="main-btn" onclick="openSurprise()">
+                One Last Surprise ✨
+            </button>
+
+            <div class="surprise" id="surprise">
+
+                <div style="font-size:65px;">🧸💗</div>
+
+                <h3>Hey, You!</h3>
+
+                <p>
+                    Smile a little.
+
+                    <br><br>
+
+                    Be proud of yourself.
+
+                    <br><br>
+
+                    Don't overthink everything.
+
+                    <br><br>
+
+                    And please remember...
+
+                    <br><br>
+
+                    <b style="color:#ff9fc5;">
+                        YOU'RE DOING GOOD. ❤️
+                    </b>
+
+                    <br><br>
+
+                    Happy New Year 2027, Vanshika!
+
+                    <br><br>
+
+                    Here's to another beautiful chapter. 🌙
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="big-heart">🖤</div>
+
+        MADE WITH LOVE, JUST FOR VANSHIKA.
+
+        <br><br>
+
+        29 MARCH ♡ 26 JULY
+
+        <br><br>
+
+        <span style="color:#ff82b2;">
+            HAPPY NEW YEAR 2027 ✨
+        </span>
+    </footer>
+
+</div>
+
+<script>
+
+const SECRET_PASSWORD = "29032607";
+
+function unlock() {
+
+    const entered =
+        document.getElementById("password").value;
+
+    if (entered === SECRET_PASSWORD) {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        document.getElementById("main").style.display = "block";
+
+        window.scrollTo(0,0);
+
+        createHearts(20);
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Not quite! Try our special combination again. 💗";
+
+    }
+
+}
+
+document.getElementById("password")
+.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") unlock();
+});
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    letter.style.display =
+        letter.style.display === "block" ? "none" : "block";
+
+}
+
+function openSurprise() {
+
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    createHearts(35);
+
+    surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function createHearts(amount) {
+
+    const symbols = ["💗","💕","✨","🦋","♡","🌸"];
+
+    for (let i = 0; i < amount; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating";
+
+            heart.innerText =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 10000);
+
+        }, i * 150);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
