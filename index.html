@@ -9,7 +9,6 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-    
 * {
     margin: 0;
     padding: 0;
@@ -436,10 +435,27 @@ footer .big-heart {
     .section h2 { font-size: 27px; }
     .hero { min-height: 85vh; }
 }
+
+/* MUSIC CONTROL */
+#musicToggle {
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    display: none; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px; padding: 12px 17px; color: #fff;
+    background: linear-gradient(120deg,#d34f91,#8d5be5);
+    box-shadow: 0 5px 25px #d34f9140; font-size: 13px;
+}
+#musicToggle:hover { transform: translateY(-2px); }
+
 </style>
 </head>
 
 <body>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Pause or resume music">🎵 Play Music</button>
+
 
 <div class="background-glow glow-one"></div>
 <div class="background-glow glow-two"></div>
@@ -886,6 +902,38 @@ footer .big-heart {
 </div>
 
 <script>
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+const MUSIC_VOLUME = 0.08; // subtle background music (8% volume)
+
+function updateMusicButton() {
+    musicToggle.textContent = bgMusic.paused ? "🎵 Play Music" : "⏸ Pause Music";
+}
+
+function startMusic() {
+    bgMusic.volume = MUSIC_VOLUME;
+    bgMusic.play().then(() => {
+        updateMusicButton();
+    }).catch(error => {
+        updateMusicButton();
+        console.log("Music playback needs user interaction.", error);
+    });
+}
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        startMusic();
+    } else {
+        bgMusic.pause();
+        updateMusicButton();
+    }
+}
+
+bgMusic.addEventListener("play", updateMusicButton);
+bgMusic.addEventListener("pause", updateMusicButton);
+</script>
+
+<script>
 
 const SECRET_PASSWORD = "29032607";
 
@@ -903,6 +951,8 @@ function unlock() {
         window.scrollTo(0,0);
 
         createHearts(20);
+        musicToggle.style.display = "block";
+        startMusic();
 
     } else {
 
